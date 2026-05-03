@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LapSpec — Laptop Specs Explorer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-top">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div class="logo">Lap<span>Spec</span></div>
+        <div class="badge">16 Laptops</div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="Search by name, brand…">
+      </div>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="filters">
+      <span class="filter-label">Price</span>
+      <button class="chip active" data-filter="price" data-val="all">All</button>
+      <button class="chip"        data-filter="price" data-val="under50k">Under ₹50k</button>
+      <button class="chip"        data-filter="price" data-val="50-80k">₹50k–₹80k</button>
+      <button class="chip"        data-filter="price" data-val="above80k">Above ₹80k</button>
+
+      <div class="divider"></div>
+
+      <span class="filter-label">RAM</span>
+      <button class="chip active" data-filter="ram" data-val="all">All</button>
+      <button class="chip"        data-filter="ram" data-val="8">8 GB</button>
+      <button class="chip"        data-filter="ram" data-val="16">16 GB</button>
+      <button class="chip"        data-filter="ram" data-val="32">32 GB</button>
+
+      <div class="divider"></div>
+
+      <span class="filter-label">CPU</span>
+      <button class="chip active" data-filter="cpu" data-val="all">All</button>
+      <button class="chip"        data-filter="cpu" data-val="i3">i3</button>
+      <button class="chip"        data-filter="cpu" data-val="i5">i5</button>
+      <button class="chip"        data-filter="cpu" data-val="i7">i7</button>
+      <button class="chip"        data-filter="cpu" data-val="ryzen">Ryzen</button>
+      <button class="chip"        data-filter="cpu" data-val="m-series">Apple M</button>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main>
+    <p class="results-info" id="resultsInfo">
+      Showing <strong id="count">16</strong> laptops
+    </p>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <!-- ── MODAL ── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
